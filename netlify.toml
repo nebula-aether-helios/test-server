@@ -1,0 +1,56 @@
+# Netlify configuration for multiple Vite apps in subfolders
+
+[build]
+  # No global build command; each app has its own
+
+# Autoagentic AI Car Sales
+[[redirects]]
+  from = "/autoagentic/*"
+  to = "/autoagentic/index.html"
+  status = 200
+
+[[headers]]
+  for = "/autoagentic/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[builds]]
+  base = "apps/autoagentic---ai-car-sales"
+  publish = "dist"
+  command = "npm install && npm run build"
+
+# Operation Burnouts for Dad
+[[builds]]
+  base = "apps/operation_-burnouts-for-dad"
+  publish = "dist"
+  command = "npm install && npm run build"
+
+# OPG Arbitrage 2001 Youngtimer Tracker
+[[builds]]
+  base = "apps/opg-arbitrage_-2001-youngtimer-tracker"
+  publish = "dist"
+  command = "npm install && npm run build"
+
+# Silk Road Grand Tour
+[[builds]]
+  base = "apps/silk-road-grand-tour"
+  publish = "dist"
+  command = "npm install && npm run build"
+
+# The Live Auction Guy
+[[builds]]
+  base = "apps/the-live-auction-guy"
+  publish = "dist"
+  command = "npm install && npm run build"
+
+# The Live Auction Guy - Part Surgeon Edition
+[[builds]]
+  base = "apps/the-live-auction-guy_-part-surgeon-edition"
+  publish = "dist"
+  command = "npm install && npm run build"
+
+# STAGE3_REVIEW_PACKAGE (if you want to deploy this as a site)
+[[builds]]
+  base = "apps/STAGE3_REVIEW_PACKAGE"
+  publish = "dist"
+  command = "npm install && npm run build"
